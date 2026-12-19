@@ -131,12 +131,30 @@ function write_md5sums(package_root: path, roots: list<string>) -> unit {
     write_text(content, package_root / "DEBIAN/md5sums", "write md5sums")
 }
 
-function installed_size_kib(repo: path, package_root: path) -> string {
-    let output = run_checked("du", ["-sk", package_root.to_string()], repo)
-    return output.trim_whitespace().split("\t").get_at_index(0).value_or("").trim_whitespace()
+function installed_size_kib(package_root: path) -> integer {
+    let mutable total = 0
+    match filesystem.walk_directory(package_root) {
+        ok(report) => {
+            if report.skipped_paths.length() > 0 {
+                fail("cannot read every entry under {package_root.to_string()}")
+            }
+            for entry in report.entries {
+                if entry.kind == "file" or entry.kind == "symlink" {
+                    match filesystem.get_path_status(entry.path) {
+                        ok(status) => {
+                            total += status.size_bytes
+                        }
+                        error(failure) => fail("stat {entry.path.to_string()}: {failure.kind}")
+                    }
+                }
+            }
+        }
+        error(failure) => fail("walk {package_root.to_string()}: {failure.kind}")
+    }
+    return (total + 1023) / 1024
 }
 
-function control_text(version: string, installed_size: string) -> string {
+function control_text(version: string, installed_size: integer) -> string {
     return "Package: diagnostics\n" +
     "Version: {version}-1\n" +
     "Architecture: amd64\n" +
@@ -252,7 +270,7 @@ match process.pipeline_to_file_overwrite(
     error(failure) => fail("gzip man page: {failure.kind}: {failure.message}")
 }
 
-let installed_size = installed_size_kib(repo, package_root)
+let installed_size = installed_size_kib(package_root)
 write_text(control_text(version, installed_size), package_root / "DEBIAN/control", "write DEBIAN/control")
 
 copy_file(source = repo / "packaging/debian/diagnostics.lintian-overrides", destination = package_root / "usr/share/lintian/overrides/diagnostics", label = "copy lintian overrides")
