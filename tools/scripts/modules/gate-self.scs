@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import "./repo.scs" as repo
+import "./contract.scs" as contract
+
+public function check(base: path, expected: list<string>, executed: list<string>) -> list<string> {
+    let mutable problems: list<string> = []
+    let extras = contract.extras()
+    for extra in extras {
+        if not contract.mandatory().contains(extra) {
+            problems.append("the contract does not name `{extra}`")
+        }
+    }
+
+    for name in contract.mandatory() {
+        let route = contract.route(name)
+        if route == "" {
+            problems.append("no route for `{name}`")
+        } else if not repo.exists(base, "tools/scripts/modules/{route}") {
+            problems.append("missing route file `{route}` for `{name}`")
+        }
+    }
+
+    let mandatory = contract.mandatory()
+    let mutable seen: list<string> = []
+    let mutable duplicated: list<string> = []
+    for name in executed {
+        if seen.contains(name) {
+            duplicated.append(name)
+        } else {
+            seen.append(name)
+        }
+    }
+    let mutable absent: list<string> = []
+    for name in expected {
+        if not seen.contains(name) {
+            absent.append(name)
+        }
+    }
+    let mutable unknown: list<string> = []
+    for name in seen {
+        if not mandatory.contains(name) and not contract.advisory().contains(name) {
+            unknown.append(name)
+        }
+    }
+    if absent.length() > 0 {
+        problems.append("checks did not run: {absent.join(", ")}")
+    }
+    if unknown.length() > 0 {
+        problems.append("checks outside the contract: {unknown.join(", ")}")
+    }
+    if duplicated.length() > 0 {
+        problems.append("duplicate check verdicts: {duplicated.join(", ")}")
+    }
+    if seen.length() != expected.length() {
+        problems.append("executed count {seen.length()}, expected {expected.length()}")
+    }
+    return problems
+}

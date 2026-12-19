@@ -1,0 +1,43 @@
+{
+  "name": "dns-failure",
+  "targets": {
+    "dnsHost": "localhost",
+    "httpsUrl": "https://localhost/"
+  },
+  "link": {
+    "result": "success",
+    "observation": {
+      "state": "Connected",
+      "interfaceName": "eth0",
+      "interfaceType": "ethernet",
+      "connectionName": "Wired",
+      "dnsServers": []
+    }
+  },
+  "dns": {
+    "result": "failure",
+    "errorCode": "diagnostics.dns_not_found"
+  },
+  "https": {
+    "result": "success",
+    "statusCode": 200,
+    "contentType": "text/plain",
+    "bodyBytesRead": 20,
+    "bodyTruncated": false
+  },
+  "expected": {
+    "statuses": {
+      "network.link": "success",
+      "network.dns": "failure",
+      "network.https": "success"
+    },
+    "counts": {
+      "success": 2,
+      "failure": 1,
+      "warning": 0,
+      "indeterminate": 0,
+      "not_tested": 0
+    },
+    "outcome": "failure"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "extra-module",
+  "module": {
+    "id": "dummy",
+    "version": "0.1.0",
+    "displayName": "Dummy module",
+    "permissions": ["dummy.read"],
+    "sensitiveData": ["ssid"]
+  },
+  "probes": [
+    {
+      "id": "dummy.alpha",
+      "title": "Dummy alpha probe",
+      "dependencies": [],
+      "status": "success"
+    },
+    {
+      "id": "dummy.beta",
+      "title": "Dummy beta probe",
+      "dependencies": ["dummy.alpha"],
+      "status": "success"
+    }
+  ],
+  "expected": {
+    "statuses": {
+      "dummy.alpha": "success",
+      "dummy.beta": "success"
+    },
+    "outcome": "success",
+    "summarySuccess": 2
+  }
+}

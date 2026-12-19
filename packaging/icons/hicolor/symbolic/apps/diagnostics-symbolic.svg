@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Diagnostics">
+  <!-- SPDX-FileCopyrightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com> -->
+  <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1.5 8 H4 L5.5 5 L8 11 L9.5 8 H14.5"/>
+  </g>
+</svg>

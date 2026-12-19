@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "0.1.0",
+  "runId": "run-20261219-100000Z-example1",
+  "applicationVersion": "0.1.0",
+  "moduleId": "network",
+  "moduleVersion": "0.1.0",
+  "timestampUtc": "2026-12-19T10:00:00.000Z",
+  "outcome": "success",
+  "headline": "Executed probes succeeded",
+  "detail": "All executed probes succeeded. This result covers only the tested perimeter and does not guarantee overall network health.",
+  "summary": {
+    "success": 3,
+    "failure": 0,
+    "warning": 0,
+    "indeterminate": 0,
+    "notTested": 0,
+    "total": 3
+  },
+  "environment": {
+    "debianVersion": "Debian GNU/Linux 13 (trixie)",
+    "kernelVersion": "6.12.0-amd64",
+    "networkManagerVersion": "1.52.0"
+  },
+  "probes": [
+    {
+      "probeId": "network.link",
+      "probeVersion": "0.1.0",
+      "resultVersion": "0.1.0",
+      "title": "Network link",
+      "status": "success",
+      "statusLabel": "Success",
+      "target": "wlan0",
+      "durationMilliseconds": 25,
+      "measurement": {
+        "summary": "Link active on wlan0 (wifi).",
+        "metrics": [
+          { "name": "Interface", "value": "wlan0" },
+          { "name": "Type", "value": "wifi" },
+          { "name": "State", "value": "Connected" }
+        ]
+      },
+      "evidence": [
+        { "label": "Tool", "value": "NetworkManager (nmcli)" },
+        { "label": "Observed state", "value": "Connected" }
+      ],
+      "interpretation": "NetworkManager reports a connected Ethernet or Wi-Fi interface; this does not prove Internet access or link quality.",
+      "limits": [
+        "Single point-in-time read of NetworkManager state; it does not cover addresses, routes, gateway, Wi-Fi signal or Internet access.",
+        "The link may change immediately after the measurement."
+      ],
+      "dependencies": [],
+      "essential": true
+    },
+    {
+      "probeId": "network.dns",
+      "probeVersion": "0.1.0",
+      "resultVersion": "0.1.0",
+      "title": "DNS resolution",
+      "status": "success",
+      "statusLabel": "Success",
+      "target": "example.invalid",
+      "durationMilliseconds": 4,
+      "measurement": {
+        "summary": "Name resolved to 2 address(es).",
+        "metrics": [
+          { "name": "Name", "value": "example.invalid" },
+          { "name": "Resolved addresses", "value": "2" }
+        ]
+      },
+      "evidence": [
+        { "label": "IPv4 address", "value": "192.168.1.20" },
+        { "label": "Queried name", "value": "example.invalid" }
+      ],
+      "interpretation": "The system resolver returned at least one address for this name; this does not prove that the target service responds.",
+      "limits": [
+        "Resolution uses the system resolver and its possible cache.",
+        "No DNSSEC validation or response provenance check is performed.",
+        "The result does not prove that the target service responds."
+      ],
+      "dependencies": ["network.link"],
+      "essential": true
+    },
+    {
+      "probeId": "network.https",
+      "probeVersion": "0.1.0",
+      "resultVersion": "0.1.0",
+      "title": "HTTPS contact",
+      "status": "success",
+      "statusLabel": "Success",
+      "target": "https://example.invalid/",
+      "durationMilliseconds": 38,
+      "measurement": {
+        "summary": "HTTPS response received (HTTP 200).",
+        "metrics": [
+          { "name": "HTTP status", "value": "200" },
+          { "name": "Content type", "value": "text/plain" },
+          { "name": "Body bytes read", "value": "128" },
+          { "name": "Body truncated", "value": "no" }
+        ]
+      },
+      "evidence": [
+        { "label": "Tested URL", "value": "https://example.invalid/" },
+        { "label": "HTTP code", "value": "200" },
+        { "label": "TLS validation", "value": "default HTTP client validation" }
+      ],
+      "interpretation": "The server returned an HTTP 2xx status over HTTPS; this validates neither the content nor the service security configuration.",
+      "limits": [
+        "The test performs a single HTTPS request; redirects are not followed.",
+        "The body is only read up to the 16384-byte limit and its content is not analysed.",
+        "The result does not prove that the delivered service is safe or compliant beyond this request."
+      ],
+      "dependencies": ["network.link"],
+      "essential": true
+    }
+  ],
+  "redaction": {
+    "mode": "default",
+    "redactedTypes": ["dns_servers", "mac_address", "public_ip", "ssid"]
+  }
+}

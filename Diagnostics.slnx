@@ -1,0 +1,13 @@
+<!-- SPDX-FileCopyrightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com> -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Diagnostics.Core/Diagnostics.Core.csproj" />
+    <Project Path="src/Diagnostics.App/Diagnostics.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Diagnostics.Core.Tests/Diagnostics.Core.Tests.csproj" />
+    <Project Path="tests/Diagnostics.IntegrationTests/Diagnostics.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

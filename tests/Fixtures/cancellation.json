@@ -1,0 +1,44 @@
+{
+  "name": "cancellation",
+  "targets": {
+    "dnsHost": "localhost",
+    "httpsUrl": "https://localhost/"
+  },
+  "link": {
+    "result": "success",
+    "observation": {
+      "state": "Connected",
+      "interfaceName": "eth0",
+      "interfaceType": "ethernet",
+      "connectionName": "Wired",
+      "dnsServers": []
+    }
+  },
+  "dns": {
+    "result": "hang"
+  },
+  "https": {
+    "result": "success",
+    "statusCode": 200,
+    "contentType": "text/plain",
+    "bodyBytesRead": 20,
+    "bodyTruncated": false
+  },
+  "expected": {
+    "statuses": {
+      "network.link": "success",
+      "network.dns": "indeterminate",
+      "network.https": "not_tested"
+    },
+    "counts": {
+      "success": 1,
+      "failure": 0,
+      "warning": 0,
+      "indeterminate": 1,
+      "not_tested": 1
+    },
+    "outcome": "incomplete",
+    "cancelled": true,
+    "errorCode": "diagnostics.probe_cancelled"
+  }
+}

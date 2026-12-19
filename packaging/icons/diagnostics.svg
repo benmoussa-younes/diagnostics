@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Diagnostics">
+  <!-- SPDX-FileCopyrightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com> -->
+  <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#041f16"/>
+  <rect x="17" y="17" width="478" height="478" rx="111" fill="none" stroke="#064e3b" stroke-opacity="0.55" stroke-width="2"/>
+  <g fill="none" stroke="#6ee7b7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 256 H176 L220 176 L284 336 L324 256 H400"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="112" cy="256" r="20"/>
+    <circle cx="400" cy="256" r="20"/>
+  </g>
+</svg>

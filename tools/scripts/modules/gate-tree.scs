@@ -1,0 +1,172 @@
+# SPDX-FileCopyrightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import "./repo.scs" as repo
+
+function header_problems(base: path, file: string) -> list<string> {
+    let text = repo.read_text(base, file)
+    if text == "" {
+        return ["empty source file: {file}"]
+    }
+    let lines = text.lines()
+    if lines.length() < 2 {
+        return ["{file} has no SPDX header"]
+    }
+    let mutable problems: list<string> = []
+    let copyright_line = "// SPDX-FileCopy" + "rightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com>"
+    let licence_line = "// SPDX-License-" + "Identifier: GPL-3.0-or-later"
+    if lines[0].trim_whitespace() != copyright_line {
+        problems.append("{file}:1 is not the SPDX copyright line")
+    }
+    if lines[1].trim_whitespace() != licence_line {
+        problems.append("{file}:2 is not the SPDX licence line")
+    }
+    return problems
+}
+
+function script_header_problems(base: path, file: string) -> list<string> {
+    let text = repo.read_text(base, file)
+    if text == "" {
+        return ["empty script file: {file}"]
+    }
+    let lines = text.lines()
+    let mutable index = 0
+    if lines.length() > 0 and lines[0].starts_with("#!") {
+        index = 1
+    }
+    if lines.length() < index + 2 {
+        return ["{file} has no SPDX header"]
+    }
+    let mutable problems: list<string> = []
+    let copyright_line = "# SPDX-FileCopy" + "rightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com>"
+    let licence_line = "# SPDX-License-" + "Identifier: GPL-3.0-or-later"
+    if lines[index].trim_whitespace() != copyright_line {
+        problems.append("{file}:{index + 1} is not the SPDX copyright line")
+    }
+    if lines[index + 1].trim_whitespace() != licence_line {
+        problems.append("{file}:{index + 2} is not the SPDX licence line")
+    }
+    return problems
+}
+
+public function check(base: path, options: map<string, string>) -> list<string> {
+    let mutable problems: list<string> = []
+    let required: list<string> = [
+        "README.md",
+        "CHANGELOG.md",
+        "SECURITY.md",
+        "CONTRIBUTING.md",
+        "REUSE.toml",
+        "NOTICE",
+        "THIRD-PARTY",
+        "CORE_VERSION",
+        "CORE_COMMIT",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "Diagnostics.slnx",
+        "LICENSE",
+        "LICENSES/GPL-2.0-or-later.txt",
+        "LICENSES/GPL-3.0-or-later.txt",
+        "src/Diagnostics.Core/Diagnostics.Core.csproj",
+        "src/Diagnostics.App/Diagnostics.App.csproj",
+        "tests/Diagnostics.Core.Tests/Diagnostics.Core.Tests.csproj",
+        "tests/Diagnostics.IntegrationTests/Diagnostics.IntegrationTests.csproj",
+        "packaging/build-deb.scs",
+        "packaging/diagnostics.desktop",
+        "packaging/icons/diagnostics.svg",
+        "packaging/icons/hicolor/symbolic/apps/diagnostics-symbolic.svg",
+        "packaging/icons/hicolor/512x512/apps/diagnostics.png",
+        "packaging/debian/control",
+        "packaging/debian/changelog",
+        "packaging/debian/copyright",
+        "packaging/debian/diagnostics.1",
+        "packaging/debian/diagnostics.links",
+        "packaging/debian/diagnostics.install",
+        "packaging/debian/diagnostics.manpages",
+        "packaging/debian/diagnostics.lintian-overrides",
+        "packaging/debian/source/format",
+        "packaging/DEPENDENCIES",
+        "packaging/diagnostics-dependencies.spdx",
+        "packaging/README.md",
+        "packaging/INSTALL.md",
+        "tools/sbom.scs",
+        "tools/scripts/binaries/gate.scs",
+        "tools/scripts/binaries/core-dependency.scs",
+        "tools/scripts/modules/contract.scs",
+        "tools/scripts/modules/gate-tree.scs",
+        "tools/scripts/modules/gate-self.scs",
+        "tools/scripts/modules/repo.scs",
+    ]
+    for relative in required {
+        if not repo.exists(base, relative) {
+            problems.append("missing {relative}")
+        }
+    }
+
+    match repo.source_files(base) {
+        ok(files) => {
+            let allowed_root_markdown = ["README.md", "CHANGELOG.md", "SECURITY.md", "CONTRIBUTING.md"]
+            for raw in files {
+                let file = raw.trim_whitespace()
+                if file == "" {
+                    continue
+                }
+                if file.ends_with(".md") and not file.contains("/") and not allowed_root_markdown.contains(file) {
+                    problems.append("unexpected root markdown: {file}")
+                }
+                if file.ends_with(".cs") {
+                    for problem in header_problems(base, file) {
+                        problems.append(problem)
+                    }
+                }
+                if file.ends_with(".scs") {
+                    for problem in script_header_problems(base, file) {
+                        problems.append(problem)
+                    }
+                }
+                if file.starts_with("bin/") or file.starts_with("obj/") or file.starts_with("TestResults/") or file.starts_with("artifacts/") or file.ends_with(".deb") {
+                    problems.append("tracked build output: {file}")
+                }
+                if file.starts_with("build-dependencies/") {
+                    problems.append("the pinned core clone must not be tracked: {file}")
+                }
+            }
+        }
+        error(reason) => {
+            problems.append(reason)
+        }
+    }
+
+    for relative in ["docs/.opencode", ".agents", ".opencode", ".vscode", "vendor"] {
+        if repo.exists(base, relative) {
+            problems.append("local or vendored tree: {relative}")
+        }
+    }
+
+    for problem in repo.absent_problems(
+        base,
+        "internal host path",
+        ["/home/", "old-archive-do-not-read"],
+        ["src", "tests"],
+        repo.tool_environment()) {
+        problems.append(problem)
+    }
+
+    let mutable has_source = false
+    match repo.source_files(base) {
+        ok(files) => {
+            for file in files {
+                if file.ends_with(".cs") {
+                    has_source = true
+                }
+            }
+        }
+        error(_) => {
+        }
+    }
+    if not has_source {
+        problems.append("no C# source found")
+    }
+    return problems
+}

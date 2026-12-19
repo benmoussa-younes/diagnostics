@@ -1,0 +1,42 @@
+<!-- SPDX-FileCopyrightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com> -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>diagnostics</AssemblyName>
+    <RootNamespace>Diagnostics.App</RootNamespace>
+    <Description>Modular diagnostics application for Debian and GNOME.</Description>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <PublishAot>true</PublishAot>
+    <StripSymbols>true</StripSymbols>
+    <OptimizationPreference>Speed</OptimizationPreference>
+    <UseSizeOptimizedLinq>false</UseSizeOptimizedLinq>
+    <IlcDehydrate>false</IlcDehydrate>
+    <DebuggerSupport>false</DebuggerSupport>
+    <IlcInstructionSet>x86-64-v3</IlcInstructionSet>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Wayland" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Diagnostics.Core\Diagnostics.Core.csproj" />
+    <ProjectReference Include="../../build-dependencies/core/src/Core/Core.csproj" />
+    <ProjectReference Include="../../build-dependencies/core/src/Core.Mvp/Core.Mvp.csproj" />
+    <ProjectReference Include="../../build-dependencies/core/src/Core.Platform/Core.Platform.csproj" />
+    <ProjectReference Include="../../build-dependencies/core/src/Core.Platform.Linux/Core.Platform.Linux.csproj" />
+    <ProjectReference Include="../../build-dependencies/core/src/Core.UI/Core.UI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Diagnostics.IntegrationTests" />
+  </ItemGroup>
+</Project>

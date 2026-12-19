@@ -1,0 +1,22 @@
+Source: diagnostics
+Section: utils
+Priority: optional
+Maintainer: Younes BENMOUSSA <younes.benmoussa@bit-crafts.com>
+Standards-Version: 4.7.0
+Homepage: https://github.com/benmoussa-younes/diagnostics
+Rules-Requires-Root: no
+
+Package: diagnostics
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, network-manager, libfontconfig1, libx11-6, libice6, libsm6, libxext6, libxrandr2, libxi6, libxcursor1
+Description: modular read-only diagnostics for Debian GNOME
+ Diagnostics is a desktop application that measures and explains system
+ problems without repairing them. Its first module covers the network link
+ through NetworkManager, system DNS resolution and an HTTPS contact, with a
+ configurable target for the DNS and HTTPS checks.
+ .
+ The application runs unprivileged, never changes NetworkManager, routes,
+ DNS or VPN profiles, and keeps no telemetry. Results are stored locally as
+ versioned JSON reports with a bounded history and a masked export.
+ .
+ The binary requires an x86-64-v3 processor (Haswell, 2013 or later).

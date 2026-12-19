@@ -1,0 +1,14 @@
+packaging/diagnostics.desktop usr/share/applications
+packaging/icons/diagnostics.svg usr/share/icons/hicolor/scalable/apps
+packaging/icons/hicolor usr/share/icons
+NOTICE usr/share/doc/diagnostics
+THIRD-PARTY usr/share/doc/diagnostics
+SECURITY.md usr/share/doc/diagnostics
+LICENSES/GPL-2.0-or-later.txt usr/share/doc/diagnostics/LICENSES
+LICENSES/GPL-3.0-or-later.txt usr/share/doc/diagnostics/LICENSES
+LICENSES/LGPL-3.0-or-later.txt usr/share/doc/diagnostics/LICENSES
+LICENSES/CC-BY-SA-4.0.txt usr/share/doc/diagnostics/LICENSES
+LICENSES/MIT.txt usr/share/doc/diagnostics/LICENSES
+LICENSES/OFL-1.1.txt usr/share/doc/diagnostics/LICENSES
+LICENSES/BSD-3-Clause.txt usr/share/doc/diagnostics/LICENSES
+LICENSES/Apache-2.0.txt usr/share/doc/diagnostics/LICENSES

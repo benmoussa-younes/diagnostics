@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Younes BENMOUSSA <younes.benmoussa@bit-crafts.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Desktop Entry]
+Type=Application
+Name=Diagnostics
+GenericName=System Diagnostics
+Comment=Measure and explain system problems read-only
+Exec=diagnostics
+Icon=diagnostics
+StartupWMClass=diagnostics
+Terminal=false
+Categories=System;Utility;
+Keywords=Diagnostics;Network;DNS;HTTPS;Report;
+StartupNotify=true

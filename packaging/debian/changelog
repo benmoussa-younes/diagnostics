@@ -1,0 +1,12 @@
+diagnostics (0.1.0-1) unstable; urgency=medium
+
+  * Initial release of Diagnostics, a modular read-only diagnostic
+    application for Debian GNOME written as Diagnostics.* on .NET 10 with
+    Native AOT and Core v0.5.0.
+  * First network module with link (NetworkManager), DNS and HTTPS probes,
+    configurable targets, versioned local JSON reports, bounded history and
+    masked export.
+  * Add the Scripts gate, Debian package build, SBOM and CI and release
+    workflows.
+
+ -- Younes BENMOUSSA <younes.benmoussa@bit-crafts.com>  Sat, 19 Dec 2026 12:00:00 +0000

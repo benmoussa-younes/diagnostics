@@ -1,0 +1,45 @@
+{
+  "name": "connected",
+  "targets": {
+    "dnsHost": "localhost",
+    "httpsUrl": "https://localhost/"
+  },
+  "link": {
+    "result": "success",
+    "observation": {
+      "state": "Connected",
+      "interfaceName": "wlan0",
+      "interfaceType": "wifi",
+      "connectionName": "Home",
+      "ssid": "SecretWifi",
+      "macAddress": "AA:BB:CC:DD:EE:FF",
+      "dnsServers": ["192.168.1.10", "1.1.1.1"]
+    }
+  },
+  "dns": {
+    "result": "success",
+    "addresses": ["192.168.1.20", "203.0.113.42"]
+  },
+  "https": {
+    "result": "success",
+    "statusCode": 200,
+    "contentType": "text/plain",
+    "bodyBytesRead": 128,
+    "bodyTruncated": false
+  },
+  "expected": {
+    "statuses": {
+      "network.link": "success",
+      "network.dns": "success",
+      "network.https": "success"
+    },
+    "counts": {
+      "success": 3,
+      "failure": 0,
+      "warning": 0,
+      "indeterminate": 0,
+      "not_tested": 0
+    },
+    "outcome": "success"
+  }
+}

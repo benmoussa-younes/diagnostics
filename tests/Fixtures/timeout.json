@@ -1,0 +1,44 @@
+{
+  "name": "timeout",
+  "targets": {
+    "dnsHost": "localhost",
+    "httpsUrl": "https://localhost/"
+  },
+  "link": {
+    "result": "success",
+    "observation": {
+      "state": "Connected",
+      "interfaceName": "eth0",
+      "interfaceType": "ethernet",
+      "connectionName": "Wired",
+      "dnsServers": []
+    }
+  },
+  "dns": {
+    "result": "hang"
+  },
+  "https": {
+    "result": "success",
+    "statusCode": 200,
+    "contentType": "text/plain",
+    "bodyBytesRead": 20,
+    "bodyTruncated": false
+  },
+  "expected": {
+    "statuses": {
+      "network.link": "success",
+      "network.dns": "indeterminate",
+      "network.https": "success"
+    },
+    "counts": {
+      "success": 2,
+      "failure": 0,
+      "warning": 0,
+      "indeterminate": 1,
+      "not_tested": 0
+    },
+    "outcome": "incomplete",
+    "errorCode": "diagnostics.probe_timeout",
+    "durationMs": 5000
+  }
+}

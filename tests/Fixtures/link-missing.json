@@ -1,0 +1,46 @@
+{
+  "name": "link-missing",
+  "targets": {
+    "dnsHost": "localhost",
+    "httpsUrl": "https://localhost/"
+  },
+  "link": {
+    "result": "success",
+    "observation": {
+      "state": "Unavailable",
+      "interfaceName": null,
+      "interfaceType": null,
+      "connectionName": null,
+      "ssid": null,
+      "macAddress": null,
+      "dnsServers": [],
+      "note": "No Ethernet or Wi-Fi interface detected."
+    }
+  },
+  "dns": {
+    "result": "success",
+    "addresses": ["192.168.1.20"]
+  },
+  "https": {
+    "result": "success",
+    "statusCode": 200,
+    "contentType": "text/plain",
+    "bodyBytesRead": 10,
+    "bodyTruncated": false
+  },
+  "expected": {
+    "statuses": {
+      "network.link": "failure",
+      "network.dns": "not_tested",
+      "network.https": "not_tested"
+    },
+    "counts": {
+      "success": 0,
+      "failure": 1,
+      "warning": 0,
+      "indeterminate": 0,
+      "not_tested": 2
+    },
+    "outcome": "failure"
+  }
+}

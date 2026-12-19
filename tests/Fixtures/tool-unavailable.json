@@ -1,0 +1,37 @@
+{
+  "name": "tool-unavailable",
+  "targets": {
+    "dnsHost": "localhost",
+    "httpsUrl": "https://localhost/"
+  },
+  "link": {
+    "result": "failure",
+    "errorCode": "diagnostics.tool_unavailable"
+  },
+  "dns": {
+    "result": "success",
+    "addresses": ["192.168.1.20"]
+  },
+  "https": {
+    "result": "success",
+    "statusCode": 200,
+    "contentType": "text/plain",
+    "bodyBytesRead": 10,
+    "bodyTruncated": false
+  },
+  "expected": {
+    "statuses": {
+      "network.link": "indeterminate",
+      "network.dns": "not_tested",
+      "network.https": "not_tested"
+    },
+    "counts": {
+      "success": 0,
+      "failure": 0,
+      "warning": 0,
+      "indeterminate": 1,
+      "not_tested": 2
+    },
+    "outcome": "incomplete"
+  }
+}

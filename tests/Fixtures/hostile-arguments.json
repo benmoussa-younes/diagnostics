@@ -1,0 +1,24 @@
+{
+  "name": "hostile-arguments",
+  "dnsHosts": [
+    "localhost; touch pwned",
+    "$(id)",
+    "host name",
+    "a'b\"c",
+    "host|cat"
+  ],
+  "httpsUrls": [
+    "https://localhost/;touch $(id)",
+    "https://localhost/bad path",
+    "http://localhost/",
+    "https://$USER@localhost/"
+  ],
+  "processArguments": [
+    "simple",
+    "two words",
+    "; touch should-not-exist",
+    "$(touch should-not-exist)",
+    "`touch should-not-exist`",
+    "'quoted' \"double\" \\backslash"
+  ]
+}

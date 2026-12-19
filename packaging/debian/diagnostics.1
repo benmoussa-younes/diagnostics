@@ -1,0 +1,81 @@
+.TH DIAGNOSTICS 1 "2026-12-19" "Diagnostics 0.1.0" "User Commands"
+.SH NAME
+diagnostics \- modular read-only diagnostics for Debian GNOME
+.SH SYNOPSIS
+.B diagnostics
+.RI [ options ]
+.SH DESCRIPTION
+.B Diagnostics
+is a desktop application that measures and explains system problems without
+repairing them. Its first module covers the network link through
+NetworkManager, system DNS resolution and an HTTPS contact.
+.PP
+The application runs unprivileged, reads the system state only, and never
+modifies NetworkManager, routes, DNS, VPN profiles or firewall rules. It keeps
+no telemetry. Results are stored locally as versioned JSON reports with a
+bounded history and a masked export.
+.PP
+Only one instance runs per user: starting the application again surfaces the
+window of the running instance and the new process exits.
+.SH OPTIONS
+.TP
+.BR \-\-diagnose
+Run one display-free diagnostic and exit. Defaults to the stored targets; the
+first run uses
+.BR debian.org " and " https://www.debian.org/ .
+.TP
+.BI \-\-dns " " host
+Resolve
+.I host
+instead of the stored DNS name.
+.TP
+.BI \-\-https " " url
+Contact
+.I url
+instead of the stored HTTPS URL.
+.TP
+.BI \-\-export " " path
+With
+.BR \-\-diagnose ,
+write the masked JSON report to
+.IR path .
+Sensitive values such as SSID, MAC addresses, public IP addresses and selected
+DNS servers are omitted.
+.TP
+.B \-\-self\-test
+Run the display-free self-test and exit.
+.TP
+.BR \-\-json
+With
+.BR \-\-diagnose ,
+print only the local JSON report on standard output. The export path is
+reported on standard error when
+.B \-\-export
+is also given.
+.TP
+.B \-\-version
+Print the version and exit.
+.TP
+.BR \-h ", " \-\-help
+Print the usage text and exit.
+.SH FILES
+.TP
+.I ~/.config/benmoussa/diagnostics/settings.json
+The configured DNS and HTTPS targets.
+.TP
+.I ~/.local/state/benmoussa/diagnostics
+Local reports under
+.IR reports/ ,
+the bounded history index
+.IR history.json ,
+the log and the crash log.
+.TP
+.I $XDG_RUNTIME_DIR/benmoussa-diagnostics.socket
+The single-instance claim. When
+.I XDG_RUNTIME_DIR
+is not set, the run directory falls back to
+.IR $XDG_STATE_HOME/benmoussa/diagnostics/run
+or, when that variable is unset,
+.IR ~/.local/state/benmoussa/diagnostics/run .
+.SH SEE ALSO
+.BR nmcli (1)
